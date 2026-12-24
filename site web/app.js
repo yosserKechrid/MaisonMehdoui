@@ -9,7 +9,7 @@
 /* ---------- 1) Configuration API ---------- */
 
 const CONFIG = {
-  API_BASE: "http://localhost:5000/api",
+API_BASE: "https://maisonmehdoui.onrender.com/api",
   ENDPOINT: "/products",
   PARAMS: {
     category: "category",
