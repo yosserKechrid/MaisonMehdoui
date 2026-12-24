@@ -69,11 +69,7 @@ const getDateRange = (period: DatePeriod) => {
     1
   );
 
-  const startOfNextMonth = new Date(
-    now.getFullYear(),
-    now.getMonth() + 1,
-    1
-  );
+
 
   const startOfLastMonth = new Date(
     now.getFullYear(),

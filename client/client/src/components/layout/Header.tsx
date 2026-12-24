@@ -1,6 +1,6 @@
 
 import { useLocation } from "react-router-dom";
-import { Bell, CalendarDays, UserRound } from "lucide-react";
+import { CalendarDays, UserRound } from "lucide-react";
 import "./Header.css";
 
 export default function Header() {
