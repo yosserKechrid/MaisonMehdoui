@@ -3,11 +3,11 @@
   "version": "1.0.0",
   "description": "Patisserie Dashboard Backend",
   "main": "dist/server.js",
-  "scripts": {
-    "dev": "tsx watch src/server.ts",
-    "build": "tsc",
-    "start": "tsx src/server.ts"
-  },
+ "scripts": {
+  "dev": "tsx watch src/server.ts",
+  "build": "tsc",
+  "start": "node --import tsx src/server.ts"
+},
   "type": "module",
   "dependencies": {
     "@supabase/supabase-js": "^2.120.1",
