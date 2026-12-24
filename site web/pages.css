@@ -1,0 +1,198 @@
+/* À charger APRÈS style.css : ajouts pour les pages multiples et l'API */
+
+/* Navigation : lien actif + 6 liens sur mobile */
+nav a[aria-current]{border-color:var(--gold,#A9751B)}
+.tabs{grid-template-columns:repeat(6,1fr)}
+.tabs a{font-size:11px;padding:8px 2px}
+.tabs a[aria-current]{background:var(--beige,#F0E5D0)}
+
+/* Bandeau de titre des pages catégories */
+.page-hero{padding:72px 0 44px;text-align:center;background:linear-gradient(180deg,var(--beige,#F0E5D0),var(--ivory,#FBF8F1))}
+.page-hero h1{font-family:var(--serif,Georgia,serif);font-weight:500;font-size:clamp(36px,5vw,60px);line-height:1.1;margin:0 0 12px}
+.page-hero p{margin:0 auto;max-width:52ch;color:var(--mute,#70664F);font-size:18px}
+.cat.list{padding:48px 0 96px}
+
+/* Liste complète : grille au lieu du rail horizontal */
+.rail.grid{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));row-gap:34px;overflow:visible}
+@media(max-width:560px){.rail.grid{grid-template-columns:repeat(2,1fr);gap:14px;row-gap:26px}}
+
+/* Image produit envoyée par l'API */
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* Chargement, erreur, liste vide */
+.state{grid-column:1/-1;text-align:center;padding:40px 0;color:var(--mute,#70664F)}
+.state p{margin:0 0 16px}
+.sk .pic{background:linear-gradient(90deg,#EFE4CE 25%,#F8F1E3 50%,#EFE4CE 75%);background-size:200% 100%;animation:sk 1.4s linear infinite}
+.sk h3{width:70%;border-radius:6px;background:#EFE4CE;color:transparent}
+@keyframes sk{to{background-position:-200% 0}}
+
+/* =====================================================
+   PRODUCT CARDS - MAISON MEHDOUI
+   ===================================================== */
+
+.card {
+  overflow: hidden;
+  background: #fff;
+}
+
+/* Product image gallery */
+
+.card .pic.product-gallery {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #F8F5EF;
+}
+
+.product-gallery .product-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.product-gallery .product-slide.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* PRODUCT PLACEHOLDER */
+/* PRODUCT PLACEHOLDER */
+.product-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F8F5EF;
+  overflow: hidden;
+}
+
+.placeholder-circle {
+  width: 120px;
+  height: 120px;
+  min-width: 120px;
+  min-height: 120px;
+  border-radius: 50%;
+  background-color: #50301b;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+}
+
+.placeholder-circle .placeholder-logo {
+  display: block;
+  width: 65px !important;
+  height: 65px !important;
+  max-width: 65px !important;
+  max-height: 65px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+
+  object-fit: contain;
+  position: static !important;
+  transform: none !important;
+  margin: 0 !important;
+  opacity: 1;
+  filter: none;
+}
+
+/* Product content */
+
+.product-card-content {
+  padding: 16px 17px 18px;
+}
+
+.product-name {
+  color: #29231B;
+  font-family: 'Bodoni Moda', serif;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.4;
+  margin: 0 0 7px;
+}
+
+.product-description {
+  color: #817968;
+  font-family: 'Manrope', sans-serif;
+  font-size: 11px;
+  line-height: 1.7;
+  margin: 0 0 15px;
+}
+
+/* Price and availability */
+
+.product-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-top: 1px solid #E8DDCA;
+  padding-top: 13px;
+}
+
+.product-price {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.product-price strong {
+  color: #B88732;
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.product-price span {
+  color: #817968;
+  font-size: 10px;
+}
+
+/* Availability badges */
+
+.product-availability {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 9px;
+  border-radius: 20px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.product-availability.available {
+  background: #EDF4E9;
+  color: #4D7A45;
+}
+
+.product-availability.unavailable {
+  background: #FBECE9;
+  color: #B94336;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .product-card-content {
+    padding: 13px;
+  }
+
+  .product-name {
+    font-size: 17px;
+  }
+
+  .product-card-bottom {
+    gap: 8px;
+  }
+}

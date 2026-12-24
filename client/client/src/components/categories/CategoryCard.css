@@ -1,0 +1,101 @@
+
+.category-card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--shadow-card);
+  transition: all 0.2s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(23, 19, 15, 0.08);
+  border-color: var(--color-secondary);
+}
+
+.category-card-icon {
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F8F1E5;
+  color: var(--color-primary);
+  border-radius: 12px;
+}
+
+.category-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.category-card-info h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.category-card-info span {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.category-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.category-action-btn {
+  width: 35px;
+  height: 35px;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.category-action-btn.edit {
+  color: var(--color-primary-dark);
+}
+
+.category-action-btn.edit:hover {
+  background: #F8F1E5;
+  border-color: var(--color-secondary);
+}
+
+.category-action-btn.delete {
+  color: var(--color-danger);
+}
+
+.category-action-btn.delete:hover {
+  background: #FFF0EE;
+  border-color: #E8B5AF;
+}
+
+@media (max-width: 480px) {
+  .category-card {
+    padding: 15px;
+    gap: 10px;
+  }
+
+  .category-card-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+  }
+
+  .category-card-actions {
+    gap: 5px;
+  }
+}

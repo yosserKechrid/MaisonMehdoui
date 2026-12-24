@@ -1,0 +1,228 @@
+
+.categories-page {
+  padding: 30px;
+  min-height: 100%;
+}
+
+/* Main section */
+.categories-section {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 25px;
+  box-shadow: var(--shadow-card);
+}
+
+/* Section header */
+.categories-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.categories-section-header h2 {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 6px;
+}
+
+.categories-section-header p {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  margin: 0;
+}
+
+/* Refresh button */
+.categories-refresh-btn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  background: white;
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.categories-refresh-btn:hover:not(:disabled) {
+  color: var(--color-primary);
+  border-color: var(--color-secondary);
+  background: #FCFAF7;
+}
+
+.categories-refresh-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Categories grid */
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Add category button */
+.categories-add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 24px auto 0;
+  padding: 12px 22px;
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.categories-add-btn:hover {
+  background: var(--color-primary-dark);
+  transform: translateY(-2px);
+}
+
+/* Loading */
+.categories-loading {
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+}
+
+.categories-loading p {
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.categories-spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: categoriesSpin 0.8s linear infinite;
+}
+
+@keyframes categoriesSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Empty state */
+.categories-empty {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px;
+}
+
+.categories-empty-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #F8F1E5;
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.categories-empty h3 {
+  color: var(--color-text);
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+
+.categories-empty p {
+  color: var(--color-text-muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+/* Error message */
+.categories-message {
+  text-align: center;
+  padding: 35px 20px;
+  font-size: 13px;
+}
+
+.categories-message.error {
+  color: var(--color-danger);
+}
+
+.categories-message button {
+  border: none;
+  background: transparent;
+  color: var(--color-primary-dark);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* Delete error notification */
+.categories-delete-error {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  max-width: 380px;
+  padding: 15px 18px;
+  background: #FFF0EE;
+  border: 1px solid #E8B5AF;
+  border-radius: 10px;
+  color: var(--color-danger);
+  font-size: 13px;
+  box-shadow: var(--shadow-card);
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.categories-delete-error button {
+  border: none;
+  background: transparent;
+  color: var(--color-danger);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .categories-page {
+    padding: 20px;
+  }
+
+  .categories-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .categories-section {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .categories-page {
+    padding: 15px;
+  }
+
+  .categories-add-btn {
+    width: 100%;
+  }
+}

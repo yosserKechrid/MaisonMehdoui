@@ -1,0 +1,36 @@
+
+:root {
+  /* Brand colors */
+  --color-primary: #B88732;
+  --color-primary-dark: #91651F;
+  --color-secondary: #D9B66F;
+
+  /* Layout colors */
+  --color-sidebar: #17130F;
+  --color-background: #F8F5EF;
+  --color-card: #FFFFFF;
+
+  /* Text colors */
+  --color-text: #29231B;
+  --color-text-muted: #817968;
+
+  /* Borders and states */
+  --color-border: #E8DDCA;
+  --color-success: #4D7A45;
+  --color-danger: #B94336;
+
+  /* Effects */
+  --shadow-card: 0 2px 12px rgba(23, 19, 15, 0.05);
+  --radius-card: 14px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: 'Inter', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
