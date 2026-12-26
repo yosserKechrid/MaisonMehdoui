@@ -42,13 +42,21 @@ app.use(cookieParser());
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Autorise les requêtes sans Origin (ex: outils serveur)
-      if (!origin || allowedOrigins.includes(origin)) {
-        return callback(null, true);
-      }
+  console.log("========== CORS DEBUG ==========");
+  console.log("Origin reçue :", JSON.stringify(origin));
+  console.log("Origines autorisées :", JSON.stringify(allowedOrigins));
+  console.log(
+    "Correspondance :",
+    allowedOrigins.includes(origin || "")
+  );
+  console.log("================================");
 
-      return callback(new Error("Origin non autorisée par CORS"));
-    },
+  if (!origin || allowedOrigins.includes(origin)) {
+    return callback(null, true);
+  }
+
+  return callback(new Error("Origin non autorisée par CORS"));
+},
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization", "X-CSRF-Token"],
