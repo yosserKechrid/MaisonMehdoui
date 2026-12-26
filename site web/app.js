@@ -418,3 +418,48 @@ async function loadProducts(element) {
 /* Initialisation de toutes les listes */
 
 document.querySelectorAll("[data-category]").forEach(loadProducts);
+
+
+// HERO SLIDESHOW
+document.addEventListener("DOMContentLoaded", () => {
+  const hero = document.querySelector(".hero");
+  const slides = document.querySelectorAll(".hero-slide");
+
+  if (!hero || slides.length <= 1) return;
+
+  let currentSlide = 0;
+  let interval = null;
+
+  function showNextSlide() {
+    slides[currentSlide].classList.remove("active");
+
+    currentSlide = (currentSlide + 1) % slides.length;
+
+    slides[currentSlide].classList.add("active");
+  }
+
+  function startSlideshow() {
+    if (interval) return;
+
+    interval = setInterval(showNextSlide, 2000);
+  }
+
+  function stopSlideshow() {
+    clearInterval(interval);
+    interval = null;
+  }
+
+  hero.addEventListener("mouseenter", stopSlideshow);
+  hero.addEventListener("mouseleave", startSlideshow);
+
+  // Pause également lorsque l'onglet est masqué
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      stopSlideshow();
+    } else if (!hero.matches(":hover")) {
+      startSlideshow();
+    }
+  });
+
+  startSlideshow();
+});
